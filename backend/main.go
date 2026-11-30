@@ -6,7 +6,7 @@ import (
 )
 
 func main() {
-	db.Connect()
+	conn := db.Connect()
 	db.RunMigrations()
-	router.Initialize()
+	router.Initialize(conn)
 }

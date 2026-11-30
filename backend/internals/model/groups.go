@@ -1,4 +1,4 @@
-package models
+package model
 
 type Groups struct {
 	Id            int             `gorm:"primaryKey"`
