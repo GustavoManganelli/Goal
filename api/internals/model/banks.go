@@ -1,4 +1,4 @@
-package models
+package model
 
 type Banks struct {
 	Id       int        `gorm:"primary_key"`
