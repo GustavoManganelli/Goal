@@ -4,17 +4,17 @@ import (
 	"net/http"
 	"strconv"
 
-	"example.com/goal/backend/internals/dto"
-	"example.com/goal/backend/internals/service"
+	"example.com/goal/api/internals/dto"
+	"example.com/goal/api/internals/service"
 	"github.com/gin-gonic/gin"
 )
 
-type banksController struct {
+type BanksController struct {
 	banksService *service.BanksService
 }
 
-func NewBanksController(service *service.BanksService) *banksController {
-	return &banksController{
+func NewBanksController(service *service.BanksService) *BanksController {
+	return &BanksController{
 		banksService: service,
 	}
 }
@@ -24,7 +24,7 @@ func NewBanksController(service *service.BanksService) *banksController {
 // @Tags         Banks
 // @Success      200
 // @Router       /banks [get]
-func (bc *banksController) GetBanks(c *gin.Context) {
+func (bc *BanksController) GetBanks(c *gin.Context) {
 	banks, err := bc.banksService.GetBanks()
 	if err != nil {
 		panic(err.Error())
@@ -37,7 +37,7 @@ func (bc *banksController) GetBanks(c *gin.Context) {
 // @Param   Id path int true "Bank Id"
 // @Success 200
 // @Router  /banks/{Id} [get]
-func (bc *banksController) GetBankById(c *gin.Context) {
+func (bc *BanksController) GetBankById(c *gin.Context) {
 	var id int
 
 	id, idErr := strconv.Atoi(c.Param("Id"))
@@ -61,7 +61,7 @@ func (bc *banksController) GetBankById(c *gin.Context) {
 // @Param request body dto.BankRequest true "Dados do banco"
 // @Success 200
 // @Router /banks [post]
-func (bc *banksController) AddBank(c *gin.Context) {
+func (bc *BanksController) AddBank(c *gin.Context) {
 	var bank *dto.BankRequest
 
 	if err := c.ShouldBindJSON(&bank); err != nil {
@@ -84,7 +84,7 @@ func (bc *banksController) AddBank(c *gin.Context) {
 // @Param   request body dto.BankRequest true "Object Data"
 // @Success 200
 // @Router  /banks/{Id} [put]
-func (bc *banksController) UpdateBank(c *gin.Context) {
+func (bc *BanksController) UpdateBank(c *gin.Context) {
 	var bank *dto.BankRequest
 
 	id, err := strconv.Atoi(c.Param("Id"))
@@ -111,7 +111,7 @@ func (bc *banksController) UpdateBank(c *gin.Context) {
 // @Param   Id path int true "Bank Id"
 // @Success 200
 // @Router  /banks/{Id} [delete]
-func (bc *banksController) DeleteBank(c *gin.Context) {
+func (bc *BanksController) DeleteBank(c *gin.Context) {
 	id, err := strconv.Atoi(c.Param("Id"))
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})

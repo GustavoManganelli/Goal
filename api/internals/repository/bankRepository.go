@@ -1,16 +1,13 @@
 package repository
 
 import (
-	"errors"
 	"time"
 
-	"example.com/goal/backend/internals/dto"
-	"example.com/goal/backend/internals/iRepository"
-	"example.com/goal/backend/internals/model"
+	"example.com/goal/api/internals/dto"
+	"example.com/goal/api/internals/iRepository"
+	"example.com/goal/api/internals/model"
 	"gorm.io/gorm"
 )
-
-var ErrNotFound = errors.New("registro não encontrado.")
 
 type BanksRepository struct {
 	db *gorm.DB
@@ -24,7 +21,7 @@ func (r *BanksRepository) FindByID(id int) (*model.Banks, error) {
 	var bank model.Banks
 	err := r.db.First(&bank, id).Error
 	if err != nil {
-		return nil, ErrNotFound
+		return nil, err
 	}
 	return &bank, nil
 }

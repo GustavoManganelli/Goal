@@ -3,7 +3,7 @@ package model
 import "github.com/jackc/pgx/v5/pgtype"
 
 type Users struct {
-	Id            int             `gorm:"primary_key"`
+	Id            int             `gorm:"primaryKey"`
 	FirstName     string          `gorm:"size:150;not null"`
 	LastName      string          `gorm:"size:150;not null"`
 	BirthDate     pgtype.Date     `gorm:"type:date;not null"`

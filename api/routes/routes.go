@@ -1,10 +1,7 @@
 package router
 
 import (
-	_ "example.com/goal/backend/docs"
-	"example.com/goal/backend/internals/controller"
-	"example.com/goal/backend/internals/repository"
-	"example.com/goal/backend/internals/service"
+	_ "example.com/goal/api/docs"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 	swaggerFiles "github.com/swaggo/files"
@@ -24,9 +21,8 @@ func Initialize(conn *gorm.DB) {
 	r := gin.Default()
 	r.Use(cors.Default())
 
-	banksRepository := repository.NewBanksRepository(conn)
-	banksService := service.NewBanksService(banksRepository)
-	banksController := controller.NewBanksController(banksService)
+	banksController := BankController(conn)
+	accountsController := AccountsController(conn)
 
 	// Swagger route
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
@@ -42,8 +38,15 @@ func Initialize(conn *gorm.DB) {
 			banks.PUT("/:Id", banksController.UpdateBank)
 			banks.DELETE("/:Id", banksController.DeleteBank)
 		}
+		accounts := v1.Group("/accounts")
+		{
+			accounts.GET("/bank/:BankId", accountsController.GetAccountsByBank)
+			accounts.GET("/user/:UserId", accountsController.GetAccountsByUser)
+			accounts.GET("/:Id", accountsController.GetAccountById)
+			accounts.POST("", accountsController.AddAccount)
+			accounts.DELETE("/:Id", accountsController.DeleteAccount)
+		}
 	}
-
 	r.Run(":8080")
 }
 

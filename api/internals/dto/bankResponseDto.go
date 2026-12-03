@@ -1,9 +1,9 @@
 package dto
 
-import "example.com/goal/backend/internals/model"
+import "example.com/goal/api/internals/model"
 
 type BankResponse struct {
-	Id       int
-	Name     string
+	Id   int
+	Name string
 	model.AuditableEntity
 }
