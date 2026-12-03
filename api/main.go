@@ -1,8 +1,8 @@
 package main
 
 import (
-	"example.com/goal/backend/db"
-	"example.com/goal/backend/routes"
+	"example.com/goal/api/db"
+	"example.com/goal/api/routes"
 )
 
 func main() {

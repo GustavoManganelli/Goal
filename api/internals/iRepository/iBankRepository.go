@@ -1,8 +1,8 @@
 package iRepository
 
 import (
-	"example.com/goal/backend/internals/dto"
-	"example.com/goal/backend/internals/model"
+	"example.com/goal/api/internals/dto"
+	"example.com/goal/api/internals/model"
 )
 
 type BankRepository interface {

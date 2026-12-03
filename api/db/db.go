@@ -5,7 +5,7 @@ import (
 	"log"
 	"os"
 
-	"example.com/goal/backend/internals/model"
+	"example.com/goal/api/internals/model"
 	"github.com/joho/godotenv"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"

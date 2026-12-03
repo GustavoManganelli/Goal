@@ -18,7 +18,7 @@ const (
 )
 
 type PixKeys struct {
-	Id        int    `gorm:"primary_key"`
+	Id        int    `gorm:"primaryKey"`
 	PixKey    string `gorm:"not null;unique"`
 	AccountId int    `gorm:"not null"`
 	KeyType   Type   `gorm:"type:\"PixKeyType\";not null"`

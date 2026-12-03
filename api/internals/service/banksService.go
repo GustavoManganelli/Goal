@@ -1,14 +1,10 @@
 package service
 
 import (
-	"errors"
-
-	"example.com/goal/backend/internals/dto"
-	"example.com/goal/backend/internals/iRepository"
-	"example.com/goal/backend/internals/model"
+	"example.com/goal/api/internals/dto"
+	"example.com/goal/api/internals/iRepository"
+	"example.com/goal/api/internals/model"
 )
-
-var ErrLessThan0 = errors.New("O ID não deve ser menor do que 0.")
 
 type BanksService struct {
 	bankRepository iRepository.BankRepository
