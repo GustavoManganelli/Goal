@@ -1,5 +1,12 @@
 basePath: /api/v1
 definitions:
+  dto.AccountsRequest:
+    properties:
+      bankId:
+        type: integer
+      userId:
+        type: integer
+    type: object
   dto.BankRequest:
     properties:
       name:
@@ -13,6 +20,78 @@ info:
   title: Goal Project API
   version: "1.0"
 paths:
+  /accounts:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Account Data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.AccountsRequest'
+      produces:
+      - application/json
+      responses: {}
+      summary: Create a new account
+      tags:
+      - Accounts
+  /accounts/{Id}:
+    delete:
+      parameters:
+      - description: Account Id
+        in: path
+        name: Id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+      summary: delete a account by id
+      tags:
+      - Accounts
+    get:
+      parameters:
+      - description: Account Id
+        in: path
+        name: Id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+      summary: Get account by id
+      tags:
+      - Accounts
+  /accounts/bank/{BankId}:
+    get:
+      parameters:
+      - description: Bank Id
+        in: path
+        name: BankId
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+      summary: Get all accounts of a bank
+      tags:
+      - Accounts
+  /accounts/user/{UserId}:
+    get:
+      parameters:
+      - description: User Id
+        in: path
+        name: UserId
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+      summary: Get all accounts of a User
+      tags:
+      - Accounts
   /banks:
     get:
       responses:

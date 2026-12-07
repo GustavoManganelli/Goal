@@ -14,7 +14,7 @@ const (
 )
 
 type GroupMembers struct {
-	Id      int    `gorm:"primary_key"`
+	Id      int    `gorm:"primaryKey"`
 	UserId  int    `gorm:"not null"`
 	GroupId int    `gorm:"not null"`
 	Role    Status `gorm:"type:\"GroupMemberRole\";not null"`

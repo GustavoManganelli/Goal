@@ -1,4 +1,4 @@
-module example.com/goal/backend
+module example.com/goal/api
 
 go 1.27.3
 
