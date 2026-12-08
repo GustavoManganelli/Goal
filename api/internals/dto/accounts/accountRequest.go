@@ -1,4 +1,4 @@
-package dto
+package accounts
 
 type AccountsRequest struct {
 	UserId int `gorm:"not null"`

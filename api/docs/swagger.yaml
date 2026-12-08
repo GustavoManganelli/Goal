@@ -1,15 +1,51 @@
 basePath: /api/v1
 definitions:
-  dto.AccountsRequest:
+  accounts.AccountsRequest:
     properties:
       bankId:
         type: integer
       userId:
         type: integer
     type: object
-  dto.BankRequest:
+  banks.BankRequest:
     properties:
       name:
+        type: string
+    type: object
+  login.LoginInput:
+    properties:
+      Email:
+        type: string
+      password:
+        type: string
+    required:
+    - Email
+    - password
+    type: object
+  users.UpdateUserRequest:
+    properties:
+      birthDate:
+        example: yyyy-mm-dd
+        format: date
+        type: string
+      firstName:
+        type: string
+      lastName:
+        type: string
+    type: object
+  users.UserRequest:
+    properties:
+      Email:
+        type: string
+      birthDate:
+        example: yyyy-mm-dd
+        format: date
+        type: string
+      firstName:
+        type: string
+      lastName:
+        type: string
+      passwordHash:
         type: string
     type: object
 host: localhost:8080
@@ -30,10 +66,12 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/dto.AccountsRequest'
+          $ref: '#/definitions/accounts.AccountsRequest'
       produces:
       - application/json
-      responses: {}
+      responses:
+        "200":
+          description: OK
       summary: Create a new account
       tags:
       - Accounts
@@ -109,7 +147,7 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/dto.BankRequest'
+          $ref: '#/definitions/banks.BankRequest'
       produces:
       - application/json
       responses:
@@ -159,7 +197,7 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/dto.BankRequest'
+          $ref: '#/definitions/banks.BankRequest'
       responses:
         "200":
           description: OK
@@ -174,5 +212,112 @@ paths:
           description: OK
       summary: Get api health
       tags:
-      - health
+      - Health
+  /login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Object Data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/login.LoginInput'
+      responses:
+        "200":
+          description: OK
+      summary: Login on platform
+      tags:
+      - Login
+  /login/profile:
+    get:
+      responses:
+        "200":
+          description: OK
+      security:
+      - BearerAuth: []
+      summary: Get logged in profile
+      tags:
+      - Login
+  /users:
+    get:
+      responses:
+        "200":
+          description: OK
+      summary: Get all users
+      tags:
+      - Users
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Dados da pessoa
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/users.UserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      summary: Create a new user
+      tags:
+      - Users
+  /users/{Id}:
+    delete:
+      parameters:
+      - description: User Id
+        in: path
+        name: Id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+      summary: delete a user by id
+      tags:
+      - Users
+    get:
+      parameters:
+      - description: User Id
+        in: path
+        name: Id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+      summary: Get user by id
+      tags:
+      - Users
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: User Id
+        in: path
+        name: Id
+        required: true
+        type: integer
+      - description: Object Data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/users.UpdateUserRequest'
+      responses:
+        "200":
+          description: OK
+      summary: update a user by id
+      tags:
+      - Users
+securityDefinitions:
+  BearerAuth:
+    description: Enter "Bearer" followed by a space and the JWT.
+    in: header
+    name: Authorization
+    type: apiKey
 swagger: "2.0"

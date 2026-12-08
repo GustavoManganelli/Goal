@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"example.com/goal/api/internals/dto"
+	"example.com/goal/api/internals/dto/accounts"
 	"example.com/goal/api/internals/model"
 	"example.com/goal/api/internals/service"
 	"github.com/gin-gonic/gin"
@@ -84,10 +84,11 @@ func (ac *AccountsController) GetAccountById(c *gin.Context) {
 // @Tags Accounts
 // @Accept json
 // @Produce json
-// @Param request body dto.AccountsRequest true "Account Data"// @Success 200
+// @Param request body accounts.AccountsRequest true "Account Data"
+// @Success 200
 // @Router /accounts [post]
 func (ac *AccountsController) AddAccount(c *gin.Context) {
-	var request dto.AccountsRequest
+	var request accounts.AccountsRequest
 
 	if err := c.ShouldBindJSON(&request); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})

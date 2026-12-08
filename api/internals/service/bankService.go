@@ -1,7 +1,7 @@
 package service
 
 import (
-	"example.com/goal/api/internals/dto"
+	"example.com/goal/api/internals/dto/banks"
 	"example.com/goal/api/internals/iRepository"
 	"example.com/goal/api/internals/model"
 )
@@ -27,11 +27,11 @@ func (ps *BanksService) GetBank(id int) (*model.Banks, error) {
 	return nil, ErrLessThan0
 }
 
-func (ps *BanksService) CreateBank(bank *dto.BankRequest) (*model.Banks, error) {
+func (ps *BanksService) CreateBank(bank *banks.BankRequest) (*model.Banks, error) {
 	return ps.bankRepository.Create(bank)
 }
 
-func (ps *BanksService) UpdateBank(bank *dto.BankRequest, id int) error {
+func (ps *BanksService) UpdateBank(bank *banks.BankRequest, id int) error {
 	if id > 0 {
 		return ps.bankRepository.Update(id, bank)
 	}

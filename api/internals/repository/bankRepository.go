@@ -3,7 +3,7 @@ package repository
 import (
 	"time"
 
-	"example.com/goal/api/internals/dto"
+	"example.com/goal/api/internals/dto/banks"
 	"example.com/goal/api/internals/iRepository"
 	"example.com/goal/api/internals/model"
 	"gorm.io/gorm"
@@ -35,7 +35,7 @@ func (r *BanksRepository) FindAll() ([]model.Banks, error) {
 	return banks, nil
 }
 
-func (r *BanksRepository) Create(bankRequest *dto.BankRequest) (*model.Banks, error) {
+func (r *BanksRepository) Create(bankRequest *banks.BankRequest) (*model.Banks, error) {
 	bank := requestToModel(bankRequest)
 	err := r.db.Create(&bank).Error
 	if err != nil {
@@ -44,7 +44,7 @@ func (r *BanksRepository) Create(bankRequest *dto.BankRequest) (*model.Banks, er
 	return &bank, nil
 }
 
-func (r *BanksRepository) Update(id int, bank *dto.BankRequest) error {
+func (r *BanksRepository) Update(id int, bank *banks.BankRequest) error {
 	updatedBank := requestToModel(bank)
 	updateUtil(updatedBank)
 	err := r.db.Model(&updatedBank).Where("\"Id\" = ?", id).Updates(bank).Error
@@ -62,7 +62,7 @@ func (r *BanksRepository) Delete(id int) error {
 	return nil
 }
 
-func requestToModel(request *dto.BankRequest) model.Banks {
+func requestToModel(request *banks.BankRequest) model.Banks {
 	bank := model.Banks{}
 	bank.Name = request.Name
 	return bank

@@ -18,3 +18,15 @@ func AccountsController(conn *gorm.DB) *controller.AccountsController {
 	accountsService := service.NewAccountsService(accountsRepository)
 	return controller.NewAccountsController(accountsService)
 }
+
+func UsersController(conn *gorm.DB) *controller.UsersController {
+	usersRepository := repository.NewUsersRepository(conn)
+	usersService := service.NewUsersService(usersRepository)
+	return controller.NewUsersController(usersService)
+}
+
+func AuthController(conn *gorm.DB) *controller.AuthController {
+	authRepository := repository.NewAuthRepository(conn)
+	authService := service.NewAuthService(authRepository)
+	return controller.NewAuthController(authService)
+}

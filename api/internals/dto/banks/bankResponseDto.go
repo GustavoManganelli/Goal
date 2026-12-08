@@ -1,4 +1,4 @@
-package dto
+package banks
 
 import "example.com/goal/api/internals/model"
 

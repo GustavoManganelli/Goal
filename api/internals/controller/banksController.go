@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"example.com/goal/api/internals/dto"
+	"example.com/goal/api/internals/dto/banks"
 	"example.com/goal/api/internals/service"
 	"github.com/gin-gonic/gin"
 )
@@ -58,11 +58,11 @@ func (bc *BanksController) GetBankById(c *gin.Context) {
 // @Tags Banks
 // @Accept json
 // @Produce json
-// @Param request body dto.BankRequest true "Dados do banco"
+// @Param request body banks.BankRequest true "Dados do banco"
 // @Success 200
 // @Router /banks [post]
 func (bc *BanksController) AddBank(c *gin.Context) {
-	var bank *dto.BankRequest
+	var bank *banks.BankRequest
 
 	if err := c.ShouldBindJSON(&bank); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
@@ -81,11 +81,11 @@ func (bc *BanksController) AddBank(c *gin.Context) {
 // @Tags    Banks
 // @Accept  json
 // @Param   Id path int true "Bank Id"
-// @Param   request body dto.BankRequest true "Object Data"
+// @Param   request body banks.BankRequest true "Object Data"
 // @Success 200
 // @Router  /banks/{Id} [put]
 func (bc *BanksController) UpdateBank(c *gin.Context) {
-	var bank *dto.BankRequest
+	var bank *banks.BankRequest
 
 	id, err := strconv.Atoi(c.Param("Id"))
 	if err != nil {
